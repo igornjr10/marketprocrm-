@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CRM MarketProAds</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+    <div class="app">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-logo">
+                <i class="fas fa-bullhorn"></i>
+                <span>MarketProAds</span>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="#" class="nav-item active" data-page="dashboard">
+                    <i class="fas fa-chart-pie"></i> Dashboard
+                </a>
+                <a href="#" class="nav-item" data-page="contacts">
+                    <i class="fas fa-users"></i> Contatos
+                </a>
+                <a href="#" class="nav-item" data-page="deals">
+                    <i class="fas fa-handshake"></i> Negocios
+                </a>
+                <a href="#" class="nav-item" data-page="pipeline">
+                    <i class="fas fa-columns"></i> Pipeline
+                </a>
+                <a href="#" class="nav-item" data-page="tasks">
+                    <i class="fas fa-tasks"></i> Tarefas
+                </a>
+                <a href="#" class="nav-item" data-page="campaigns">
+                    <i class="fas fa-ad"></i> Campanhas
+                </a>
+                <a href="#" class="nav-item" data-page="reports">
+                    <i class="fas fa-chart-bar"></i> Relatorios
+                </a>
+                <a href="#" class="nav-item" data-page="integrations">
+                    <i class="fas fa-plug"></i> Integracoes
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="topbar">
+                <h1 id="page-title">Dashboard</h1>
+                <div class="topbar-actions">
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="global-search" placeholder="Buscar...">
+                    </div>
+                    <button class="btn btn-primary" id="btn-new-action">
+                        <i class="fas fa-plus"></i> Novo
+                    </button>
+                </div>
+            </header>
+
+            <div id="page-content">
+                <!-- Dashboard Page -->
+                <div id="page-dashboard" class="page active">
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon blue"><i class="fas fa-users"></i></div>
+                            <div class="stat-info">
+                                <span class="stat-value" id="stat-contacts">0</span>
+                                <span class="stat-label">Total Contatos</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon green"><i class="fas fa-handshake"></i></div>
+                            <div class="stat-info">
+                                <span class="stat-value" id="stat-deals">0</span>
+                                <span class="stat-label">Negocios Ativos</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon purple"><i class="fas fa-dollar-sign"></i></div>
+                            <div class="stat-info">
+                                <span class="stat-value" id="stat-revenue">R$ 0</span>
+                                <span class="stat-label">Valor Pipeline</span>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon orange"><i class="fas fa-tasks"></i></div>
+                            <div class="stat-info">
+                                <span class="stat-value" id="stat-tasks">0</span>
+                                <span class="stat-label">Tarefas Pendentes</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-grid">
+                        <div class="card">
+                            <div class="card-header">
+                                <h3><i class="fas fa-chart-line"></i> Negocios por Etapa</h3>
+                            </div>
+                            <div class="card-body">
+                                <div id="deals-by-stage"></div>
+                            </div>
+                        </div>
+                        <div class="card">
+                            <div class="card-header">
+                                <h3><i class="fas fa-clock"></i> Tarefas Recentes</h3>
+                            </div>
+                            <div class="card-body">
+                                <div id="recent-tasks"></div>
+                            </div>
+                        </div>
+                        <div class="card">
+                            <div class="card-header">
+                                <h3><i class="fas fa-user-plus"></i> Ultimos Contatos</h3>
+                            </div>
+                            <div class="card-body">
+                                <div id="recent-contacts"></div>
+                            </div>
+                        </div>
+                        <div class="card">
+                            <div class="card-header">
+                                <h3><i class="fas fa-ad"></i> Campanhas Ativas</h3>
+                            </div>
+                            <div class="card-body">
+                                <div id="active-campaigns"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contacts Page -->
+                <div id="page-contacts" class="page">
+                    <div class="card">
+                        <div class="card-header">
+                            <h2>Lista de Contatos</h2>
+                            <div class="card-actions">
+                                <select id="contact-filter-source">
+                                    <option value="">Origem (todos)</option>
+                                    <option value="site">Site</option>
+                                    <option value="instagram">Instagram</option>
+                                    <option value="facebook">Facebook</option>
+                                    <option value="google">Google Ads</option>
+                                    <option value="linkedin">LinkedIn</option>
+                                    <option value="indicacao">Indicacao</option>
+                                    <option value="outro">Outro</option>
+                                </select>
+                                <button class="btn btn-primary" onclick="openModal('contact-modal')">
+                                    <i class="fas fa-plus"></i> Novo Contato
+                                </button>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>Nome</th>
+                                        <th>Email</th>
+                                        <th>Telefone</th>
+                                        <th>Empresa</th>
+                                        <th>Origem</th>
+                                        <th>Status</th>
+                                        <th>Acoes</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="contacts-table-body"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Deals Page -->
+                <div id="page-deals" class="page">
+                    <div class="card">
+                        <div class="card-header">
+                            <h2>Negocios</h2>
+                            <div class="card-actions">
+                                <button class="btn btn-primary" onclick="openModal('deal-modal')">
+                                    <i class="fas fa-plus"></i> Novo Negocio
+                                </button>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>Titulo</th>
+                                        <th>Contato</th>
+                                        <th>Valor</th>
+                                        <th>Etapa</th>
+                                        <th>Prioridade</th>
+                                        <th>Previsao</th>
+                                        <th>Acoes</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="deals-table-body"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pipeline Page -->
+                <div id="page-pipeline" class="page">
+                    <div class="pipeline-board" id="pipeline-board"></div>
+                </div>
+
+                <!-- Tasks Page -->
+                <div id="page-tasks" class="page">
+                    <div class="card">
+                        <div class="card-header">
+                            <h2>Tarefas</h2>
+                            <div class="card-actions">
+                                <select id="task-filter-status">
+                                    <option value="">Status (todos)</option>
+                                    <option value="pendente">Pendente</option>
+                                    <option value="em_andamento">Em Andamento</option>
+                                    <option value="concluida">Concluida</option>
+                                    <option value="cancelada">Cancelada</option>
+                                </select>
+                                <button class="btn btn-primary" onclick="openModal('task-modal')">
+                                    <i class="fas fa-plus"></i> Nova Tarefa
+                                </button>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>Tarefa</th>
+                                        <th>Responsavel</th>
+                                        <th>Contato</th>
+                                        <th>Deadline</th>
+                                        <th>Status</th>
+                                        <th>Prioridade</th>
+                                        <th>Acoes</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tasks-table-body"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Campaigns Page -->
+                <div id="page-campaigns" class="page">
+                    <div class="card">
+                        <div class="card-header">
+                            <h2>Campanhas</h2>
+                            <div class="card-actions">
+                                <button class="btn btn-primary" onclick="openModal('campaign-modal')">
+                                    <i class="fas fa-plus"></i> Nova Campanha
+                                </button>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <table class="table">
+                                <thead>
+                                    <tr>
+                                        <th>Nome</th>
+                                        <th>Canal</th>
+                                        <th>Status</th>
+                                        <th>Inicio</th>
+                                        <th>Fim</th>
+                                        <th>Orcamento</th>
+                                        <th>Leads</th>
+                                        <th>Acoes</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="campaigns-table-body"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Reports Page -->
+                <div id="page-reports" class="page">
+                    <div class="dashboard-grid">
+                        <div class="card">
+                            <div class="card-header"><h3><i class="fas fa-funnel-dollar"></i> Funil de Vendas</h3></div>
+                            <div class="card-body"><div id="report-funnel"></div></div>
+                        </div>
+                        <div class="card">
+                            <div class="card-header"><h3><i class="fas fa-map-marker-alt"></i> Leads por Origem</h3></div>
+                            <div class="card-body"><div id="report-source"></div></div>
+                        </div>
+                        <div class="card">
+                            <div class="card-header"><h3><i class="fas fa-calendar-check"></i> Conversao Mensal</h3></div>
+                            <div class="card-body"><div id="report-conversion"></div></div>
+                        </div>
+                        <div class="card">
+                            <div class="card-header"><h3><i class="fas fa-coins"></i> ROI por Campanha</h3></div>
+                            <div class="card-body"><div id="report-roi"></div></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Integrations Page -->
+                <div id="page-integrations" class="page">
+                    <div class="dashboard-grid">
+                        <!-- Integrations Grid -->
+                        <div class="card" style="grid-column: span 2;">
+                            <div class="card-header">
+                                <h2><i class="fas fa-plug"></i> Integracoes Disponiveis</h2>
+                            </div>
+                            <div class="card-body">
+                                <div class="integrations-grid" id="integrations-grid">
+                                    <div class="integration-card" data-integration="whatsapp">
+                                        <div class="int-icon"><i class="fab fa-whatsapp"></i></div>
+                                        <div class="int-info">
+                                            <h4>WhatsApp</h4>
+                                            <p>Envio de mensagens e recebimento de contatos</p>
+                                        </div>
+                                        <button class="btn btn-sm btn-secondary int-toggle" data-target="whatsapp-config">Conectar</button>
+                                    </div>
+                                    <div class="integration-card" data-integration="email">
+                                        <div class="int-icon"><i class="fas fa-envelope"></i></div>
+                                        <div class="int-info">
+                                            <h4>Email (SMTP)</h4>
+                                            <p>Envio de emails e templates automatizados</p>
+                                        </div>
+                                        <button class="btn btn-sm btn-secondary int-toggle" data-target="email-config">Conectar</button>
+                                    </div>
+                                    <div class="integration-card" data-integration="mercado_pago">
+                                        <div class="int-icon"><i class="fas fa-hand-holding-dollar"></i></div>
+                                        <div class="int-info">
+                                            <h4>Mercado Pago</h4>
+                                            <p>Pagamentos e cobranca automatizada</p>
+                                        </div>
+                                        <button class="btn btn-sm btn-secondary int-toggle" data-target="mercadopago-config">Conectar</button>
+                                    </div>
+                                    <div class="integration-card" data-integration="google_ads">
+                                        <div class="int-icon"><i class="fab fa-google"></i></div>
+                                        <div class="int-info">
+                                            <h4>Google Ads</h4>
+                                            <p>Sincronizar campanhas e leads do Google</p>
+                                        </div>
+                                        <button class="btn btn-sm btn-secondary int-toggle" data-target="google-config">Conectar</button>
+                                    </div>
+                                    <div class="integration-card" data-integration="meta_ads">
+                                        <div class="int-icon"><i class="fab fa-meta"></i></div>
+                                        <div class="int-info">
+                                            <h4>Meta Ads</h4>
+                                            <p>Campanhas Facebook e Instagram Ads</p>
+                                        </div>
+                                        <button class="btn btn-sm btn-secondary int-toggle" data-target="meta-config">Conectar</button>
+                                    </div>
+                                    <div class="integration-card" data-integration="webhook">
+                                        <div class="int-icon"><i class="fas fa-bolt"></i></div>
+                                        <div class="int-info">
+                                            <h4>Webhooks</h4>
+                                            <p>Receber dados de sistemas externos via HTTP</p>
+                                        </div>
+                                        <button class="btn btn-sm btn-secondary int-toggle" data-target="webhook-config">Conectar</button>
+                                    </div>
+                                    <div class="integration-card" data-integration="api">
+                                        <div class="int-icon"><i class="fas fa-code"></i></div>
+                                        <div class="int-info">
+                                            <h4>API REST</h4>
+                                            <p>Acesso programatico ao CRM via API</p>
+                                        </div>
+                                        <button class="btn btn-sm btn-secondary int-toggle" data-target="api-config">Configurar</button>
+                                    </div>
+                                    <div class="integration-card" data-integration="import_export">
+                                        <div class="int-icon"><i class="fas fa-file-import"></i></div>
+                                        <div class="int-info">
+                                            <h4>Importar / Exportar</h4>
+                                            <p>CSV e backup de dados do CRM</p>
+                                        </div>
+                                        <button class="btn btn-sm btn-secondary int-toggle" data-target="import-config">Abrir</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Integration Config Panels (hidden by default) -->
+                        <div class="integration-config" id="whatsapp-config" style="display:none; grid-column: span 2;">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h3><i class="fab fa-whatsapp"></i> Configuracao do WhatsApp</h3>
+                                    <button class="btn btn-sm btn-secondary" onclick="this.closest('.integration-config').style.display='none'">Fechar</button>
+                                </div>
+                                <div class="card-body">
+                                    <div class="form-group">
+                                        <label>API URL (ex: Evolution API, WppConnect)</label>
+                                        <input type="url" id="wa-api-url" placeholder="https://api.example.com">
+                                    </div>
+                                    <div class="form-row">
+                                        <div class="form-group">
+                                            <label>API Key</label>
+                                            <input type="password" id="wa-api-key" placeholder="sua-api-key">
+                                        </div>
+                                        <div class="form-group">
+                                            <label>Nome da Instancia</label>
+                                            <input type="text" id="wa-instance" placeholder="crm-instance">
+                                        </div>
+                                    </div>
+                                    <button class="btn btn-primary" onclick="Integrations.saveWhatsapp()"><i class="fas fa-save"></i> Salvar</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="integration-config" id="email-config" style="display:none; grid-column: span 2;">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h3><i class="fas fa-envelope"></i> Configuracao do Email (SMTP)</h3>
+                                    <button class="btn btn-sm btn-secondary" onclick="this.closest('.integration-config').style.display='none'">Fechar</button>
+                                </div>
+                                <div class="card-body">
+                                    <div class="form-row">
+                                        <div class="form-group">
+                                            <label>Servidor SMTP</label>
+                                            <input type="text" id="smtp-host" placeholder="smtp.gmail.com">
+                                        </div>
+                                        <div class="form-group">
+                                            <label>Porta</label>
+                                            <input type="number" id="smtp-port" placeholder="587" value="587">
+                                        </div>
+                                    </div>
+                                    <div class="form-row">
+                                        <div class="form-group">
+                                            <label>Usuario / Email</label>
+                                            <input type="email" id="smtp-user" placeholder="seu@email.com">
+                                        </div>
+                                        <div class="form-group">
+                                            <label>Senha / App Password</label>
+                                            <input type="password" id="smtp-pass" placeholder="********">
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Email Remetente</label>
+                                        <input type="email" id="smtp-from-email" placeholder="naoresponda@suaempresa.com">
+                                    </div>
+                                    <button class="btn btn-primary" onclick="Integrations.saveEmail()"><i class="fas fa-save"></i> Salvar</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="integration-config" id="mercadopago-config" style="display:none; grid-column: span 2;">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h3><i class="fas fa-hand-holding-dollar"></i> Mercado Pago</h3>
+                                    <button class="btn btn-sm btn-secondary" onclick="this.closest('.integration-config').style.display='none'">Fechar</button>
+                                </div>
+                                <div class="card-body">
+                                    <div class="form-row">
+                                        <div class="form-group">
+                                            <label>Access Token</label>
+                                            <input type="password" id="mp-access-token" placeholder="APP_USR-********">
+                                        </div>
+                                        <div class="form-group">
+                                            <label>Public Key</label>
+                                            <input type="text" id="mp-public-key" placeholder="APP_USR-********">
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Notificacao Webhook URL</label>
+                                        <input type="url" id="mp-webhook-url" readonly>
+                                        <small style="color:#6b7280">Configure esta URL nas notificacoes do Mercado Pago</small>
+                                    </div>
+                                    <button class="btn btn-primary" onclick="Integrations.saveMercadoPago()"><i class="fas fa-save"></i> Salvar</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="integration-config" id="google-config" style="display:none; grid-column: span 2;">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h3><i class="fab fa-google"></i> Google Ads</h3>
+                                    <button class="btn btn-sm btn-secondary" onclick="this.closest('.integration-config').style.display='none'">Fechar</button>
+                                </div>
+                                <div class="card-body">
+                                    <div class="form-row">
+                                        <div class="form-group">
+                                            <label>Customer ID</label>
+                                            <input type="text" id="ga-customer-id" placeholder="000-000-0000">
+                                        </div>
+                                        <div class="form-group">
+                                            <label>Developer Token</label>
+                                            <input type="password" id="ga-dev-token" placeholder="seu-dev-token">
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Client ID (OAuth)</label>
+                                        <input type="text" id="ga-client-id" placeholder="apps.googleusercontent.com">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Client Secret (OAuth)</label>
+                                        <input type="password" id="ga-client-secret" placeholder="********">
+                                    </div>
+                                    <button class="btn btn-primary" onclick="Integrations.saveGoogle()"><i class="fas fa-save"></i> Salvar</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="integration-config" id="meta-config" style="display:none; grid-column: span 2;">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h3><i class="fab fa-meta"></i> Meta Ads (Facebook / Instagram)</h3>
+                                    <button class="btn btn-sm btn-secondary" onclick="this.closest('.integration-config').style.display='none'">Fechar</button>
+                                </div>
+                                <div class="card-body">
+                                    <div class="form-row">
+                                        <div class="form-group">
+                                            <label>Access Token (Facebook)</label>
+                                            <input type="password" id="meta-access-token" placeholder="EAA...">
+                                        </div>
+                                        <div class="form-group">
+                                            <label>Ad Account ID</label>
+                                            <input type="text" id="meta-ad-account" placeholder="act_000000000">
+                                        </div>
+                                    </div>
+                                    <button class="btn btn-primary" onclick="Integrations.saveMeta()"><i class="fas fa-save"></i> Salvar</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="integration-config" id="webhook-config" style="display:none; grid-column: span 2;">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h3><i class="fas fa-bolt"></i> Webhooks</h3>
+                                    <button class="btn btn-sm btn-secondary" onclick="this.closest('.integration-config').style.display='none'">Fechar</button>
+                                </div>
+                                <div class="card-body">
+                                    <div class="webhooks-section">
+                                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+                                            <h4>Webhooks Cadastrados</h4>
+                                            <button class="btn btn-sm btn-primary" onclick="Integrations.addWebhook()"><i class="fas fa-plus"></i> Novo Webhook</button>
+                                        </div>
+                                        <div id="webhooks-list">
+                                            <div class="empty-state"><i class="fas fa-bolt"></i><p>Nenhum webhook configurado</p></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="integration-config" id="api-config" style="display:none; grid-column: span 2;">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h3><i class="fas fa-code"></i> API REST</h3>
+                                    <button class="btn btn-sm btn-secondary" onclick="this.closest('.integration-config').style.display='none'">Fechar</button>
+                                </div>
+                                <div class="card-body">
+                                    <div class="form-group">
+                                        <label>API Key</label>
+                                        <div style="display:flex; gap:8px;">
+                                            <input type="text" id="api-key-display" readonly style="flex:1; background:#f9fafb;">
+                                            <button class="btn btn-sm btn-secondary" onclick="Integrations.generateApiKey()"><i class="fas fa-sync"></i> Gerar Nova</button>
+                                            <button class="btn btn-sm btn-secondary" onclick="Integrations.copyApiKey()"><i class="fas fa-copy"></i> Copiar</button>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Documentacao</label>
+                                        <p style="color:#6b7280; font-size:0.9rem;">Endpoints disponiveis (frontend local):</p>
+                                        <pre style="background:#1a1a2e; color:#f0f2f5; padding:16px; border-radius:8px; font-size:0.85rem; overflow-x:auto; margin-top:8px;">
+GET    /api/contacts       - Listar contatos
+GET    /api/contacts/:id   - Buscar contato
+POST   /api/contacts       - Criar contato
+PUT    /api/contacts/:id   - Atualizar contato
+DELETE /api/contacts/:id   - Deletar contato
+
+GET    /api/deals          - Listar negocios
+POST   /api/deals          - Criar negocio
+
+GET    /api/tasks          - Listar tarefas
+POST   /api/tasks          - Criar tarefa
+
+GET    /api/campaigns      - Listar campanhas
+POST   /api/campaigns      - Criar campanha</pre>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="integration-config" id="import-config" style="display:none; grid-column: span 2;">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h3><i class="fas fa-file-import"></i> Importar / Exportar Dados</h3>
+                                    <button class="btn btn-sm btn-secondary" onclick="this.closest('.integration-config').style.display='none'">Fechar</button>
+                                </div>
+                                <div class="card-body">
+                                    <div class="import-export-grid">
+                                        <div class="card" style="border: 1px solid #e5e7eb;">
+                                            <div class="card-body">
+                                                <h4><i class="fas fa-file-export" style="color: var(--primary)"></i> Exportar Contatos</h4>
+                                                <p style="color:#6b7280; font-size:0.85rem; margin: 8px 0;">Baixe seus contatos em CSV</p>
+                                                <button class="btn btn-sm btn-primary" onclick="Integrations.exportContacts()"><i class="fas fa-download"></i> Exportar CSV</button>
+                                            </div>
+                                        </div>
+                                        <div class="card" style="border: 1px solid #e5e7eb;">
+                                            <div class="card-body">
+                                                <h4><i class="fas fa-file-export" style="color: var(--primary)"></i> Exportar Negocios</h4>
+                                                <p style="color:#6b7280; font-size:0.85rem; margin: 8px 0;">Baixe seus negocios em CSV</p>
+                                                <button class="btn btn-sm btn-primary" onclick="Integrations.exportDeals()"><i class="fas fa-download"></i> Exportar CSV</button>
+                                            </div>
+                                        </div>
+                                        <div class="card" style="border: 1px solid #e5e7eb;">
+                                            <div class="card-body">
+                                                <h4><i class="fas fa-file-import" style="color: #10b981;"></i> Importar Contatos</h4>
+                                                <p style="color:#6b7280; font-size:0.85rem; margin: 8px 0;">Importe de CSV ou JSON</p>
+                                                <input type="file" id="import-file" accept=".csv,.json" style="margin-bottom:8px;">
+                                                <button class="btn btn-sm btn-primary" onclick="Integrations.importContacts()"><i class="fas fa-upload"></i> Importar</button>
+                                            </div>
+                                        </div>
+                                        <div class="card" style="border: 1px solid #e5e7eb;">
+                                            <div class="card-body">
+                                                <h4><i class="fas fa-database" style="color: #8b5cf6;"></i> Backup Completo</h4>
+                                                <p style="color:#6b7280; font-size:0.85rem; margin: 8px 0;">Exportar todos os dados em JSON</p>
+                                                <button class="btn btn-sm btn-primary" onclick="Integrations.fullBackup()"><i class="fas fa-download"></i> Baixar Backup</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Database Management -->
+                        <div class="card" style="grid-column: span 2;">
+                            <div class="card-header">
+                                <h2><i class="fas fa-database"></i> Banco de Dados (LocalStorage)</h2>
+                            </div>
+                            <div class="card-body">
+                                <div class="db-info" style="display:grid; grid-template-columns: repeat(4, 1fr); gap:16px; margin-bottom:24px;">
+                                    <div class="db-stat">
+                                        <span class="db-stat-label">Contatos</span>
+                                        <span class="db-stat-value" id="db-contacts-count">0</span>
+                                    </div>
+                                    <div class="db-stat">
+                                        <span class="db-stat-label">Negocios</span>
+                                        <span class="db-stat-value" id="db-deals-count">0</span>
+                                    </div>
+                                    <div class="db-stat">
+                                        <span class="db-stat-label">Tarefas</span>
+                                        <span class="db-stat-value" id="db-tasks-count">0</span>
+                                    </div>
+                                    <div class="db-stat">
+                                        <span class="db-stat-label">Campanhas</span>
+                                        <span class="db-stat-value" id="db-campaigns-count">0</span>
+                                    </div>
+                                </div>
+                                <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:16px;">
+                                    <button class="btn btn-sm btn-primary" onclick="Integrations.refreshDB()"><i class="fas fa-sync"></i> Atualizar Contadores</button>
+                                    <button class="btn btn-sm btn-secondary" onclick="Integrations.viewData()"><i class="fas fa-eye"></i> Ver Dados (JSON)</button>
+                                </div>
+                                <div class="db-actions" style="display:grid; grid-template-columns: repeat(3, 1fr); gap:12px;">
+                                    <div class="card" style="border:1px solid #fee2e2;">
+                                        <div class="card-body">
+                                            <h4 style="color:#991b1b;"><i class="fas fa-trash"></i> Limpar Contatos</h4>
+                                            <p style="color:#6b7280; font-size:0.8rem;">Remove todos os contatos</p>
+                                            <button class="btn btn-sm btn-danger" onclick="Integrations.clearContacts()"><i class="fas fa-skull-crossbones"></i> Limpar</button>
+                                        </div>
+                                    </div>
+                                    <div class="card" style="border:1px solid #fee2e2;">
+                                        <div class="card-body">
+                                            <h4 style="color:#991b1b;"><i class="fas fa-trash"></i> Limpar Negocios</h4>
+                                            <p style="color:#6b7280; font-size:0.8rem;">Remove todos os negocios</p>
+                                            <button class="btn btn-sm btn-danger" onclick="Integrations.clearDeals()"><i class="fas fa-skull-crossbones"></i> Limpar</button>
+                                        </div>
+                                    </div>
+                                    <div class="card" style="border:1px solid #fee2e2;">
+                                        <div class="card-body">
+                                            <h4 style="color:#991b1b;"><i class="fas fa-bomb"></i> Reset Total</h4>
+                                            <p style="color:#6b7280; font-size:0.8rem;">Apaga TODOS os dados do CRM</p>
+                                            <button class="btn btn-sm btn-danger" onclick="Integrations.fullReset()"><i class="fas fa-skull-crossbones"></i> Reset</button>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div id="db-json-viewer" style="display:none; margin-top:16px;">
+                                    <pre style="background:#1a1a2e; color:#f0f2f5; padding:16px; border-radius:8px; font-size:0.8rem; overflow-x:auto; max-height:400px;"></pre>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Contact Modal -->
+    <div class="modal-overlay" id="contact-modal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2 id="contact-modal-title">Novo Contato</h2>
+                <button class="modal-close" onclick="closeModal('contact-modal')">&times;</button>
+            </div>
+            <form id="contact-form">
+                <input type="hidden" id="contact-id">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Nome *</label>
+                        <input type="text" id="contact-name" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" id="contact-email">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Telefone</label>
+                        <input type="tel" id="contact-phone" placeholder="(00) 00000-0000">
+                    </div>
+                    <div class="form-group">
+                        <label>Empresa</label>
+                        <input type="text" id="contact-company">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Origem</label>
+                        <select id="contact-source">
+                            <option value="site">Site</option>
+                            <option value="instagram">Instagram</option>
+                            <option value="facebook">Facebook</option>
+                            <option value="google">Google Ads</option>
+                            <option value="linkedin">LinkedIn</option>
+                            <option value="indicacao">Indicacao</option>
+                            <option value="outro">Outro</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Status</label>
+                        <select id="contact-status">
+                            <option value="novo">Novo</option>
+                            <option value="contatado">Contatado</option>
+                            <option value="qualificado">Qualificado</option>
+                            <option value="proposta">Proposta</option>
+                            <option value="cliente">Cliente</option>
+                            <option value="perdido">Perdido</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Observacoes</label>
+                    <textarea id="contact-notes" rows="3"></textarea>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('contact-modal')">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">Salvar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Deal Modal -->
+    <div class="modal-overlay" id="deal-modal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2 id="deal-modal-title">Novo Negocio</h2>
+                <button class="modal-close" onclick="closeModal('deal-modal')">&times;</button>
+            </div>
+            <form id="deal-form">
+                <input type="hidden" id="deal-id">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Titulo *</label>
+                        <input type="text" id="deal-title" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Contato</label>
+                        <select id="deal-contact"></select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Valor (R$)</label>
+                        <input type="number" id="deal-value" step="0.01" min="0">
+                    </div>
+                    <div class="form-group">
+                        <label>Etapa</label>
+                        <select id="deal-stage">
+                            <option value="prospect">Prospeccao</option>
+                            <option value="contact">Contato Inicial</option>
+                            <option value="proposal">Proposta</option>
+                            <option value="negotiation">Negociacao</option>
+                            <option value="closed_won">Fechado (Ganho)</option>
+                            <option value="closed_lost">Fechado (Perdido)</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Prioridade</label>
+                        <select id="deal-priority">
+                            <option value="baixa">Baixa</option>
+                            <option value="media">Media</option>
+                            <option value="alta">Alta</option>
+                            <option value="urgente">Urgente</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Previsao de Fechamento</label>
+                        <input type="date" id="deal-close-date">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Observacoes</label>
+                    <textarea id="deal-notes" rows="3"></textarea>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('deal-modal')">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">Salvar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Task Modal -->
+    <div class="modal-overlay" id="task-modal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2 id="task-modal-title">Nova Tarefa</h2>
+                <button class="modal-close" onclick="closeModal('task-modal')">&times;</button>
+            </div>
+            <form id="task-form">
+                <input type="hidden" id="task-id">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Tarefa *</label>
+                        <input type="text" id="task-title" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Tipo</label>
+                        <select id="task-type">
+                            <option value="ligacao">Ligacao</option>
+                            <option value="email">Email</option>
+                            <option value="reuniao">Reuniao</option>
+                            <option value="proposta">Proposta</option>
+                            <option value="followup">Follow-up</option>
+                            <option value="outro">Outro</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Responsavel</label>
+                        <input type="text" id="task-assignee" placeholder="Nome do responsavel">
+                    </div>
+                    <div class="form-group">
+                        <label>Contato Relacionado</label>
+                        <select id="task-contact"></select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Deadline</label>
+                        <input type="date" id="task-deadline">
+                    </div>
+                    <div class="form-group">
+                        <label>Prioridade</label>
+                        <select id="task-priority">
+                            <option value="baixa">Baixa</option>
+                            <option value="media">Media</option>
+                            <option value="alta">Alta</option>
+                            <option value="urgente">Urgente</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Status</label>
+                    <select id="task-status">
+                        <option value="pendente">Pendente</option>
+                        <option value="em_andamento">Em Andamento</option>
+                        <option value="concluida">Concluida</option>
+                        <option value="cancelada">Cancelada</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Observacoes</label>
+                    <textarea id="task-notes" rows="3"></textarea>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('task-modal')">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">Salvar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Campaign Modal -->
+    <div class="modal-overlay" id="campaign-modal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2 id="campaign-modal-title">Nova Campanha</h2>
+                <button class="modal-close" onclick="closeModal('campaign-modal')">&times;</button>
+            </div>
+            <form id="campaign-form">
+                <input type="hidden" id="campaign-id">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Nome *</label>
+                        <input type="text" id="campaign-name" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Canal</label>
+                        <select id="campaign-channel">
+                            <option value="google_ads">Google Ads</option>
+                            <option value="facebook_ads">Facebook Ads</option>
+                            <option value="instagram_ads">Instagram Ads</option>
+                            <option value="linkedin_ads">LinkedIn Ads</option>
+                            <option value="email">Email Marketing</option>
+                            <option value="organico">Organico</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Status</label>
+                        <select id="campaign-status">
+                            <option value="planejamento">Planejamento</option>
+                            <option value="ativa">Ativa</option>
+                            <option value="pausada">Pausada</option>
+                            <option value="finalizada">Finalizada</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Orcamento (R$)</label>
+                        <input type="number" id="campaign-budget" step="0.01" min="0">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Data Inicio</label>
+                        <input type="date" id="campaign-start">
+                    </div>
+                    <div class="form-group">
+                        <label>Data Fim</label>
+                        <input type="date" id="campaign-end">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Leads Gerados</label>
+                    <input type="number" id="campaign-leads" min="0" value="0">
+                </div>
+                <div class="form-group">
+                    <label>Observacoes</label>
+                    <textarea id="campaign-notes" rows="3"></textarea>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('campaign-modal')">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">Salvar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Contact Detail Modal -->
+    <div class="modal-overlay" id="contact-detail-modal">
+        <div class="modal modal-large">
+            <div class="modal-header">
+                <h2 id="contact-detail-name"></h2>
+                <button class="modal-close" onclick="closeModal('contact-detail-modal')">&times;</button>
+            </div>
+            <div class="contact-detail-content">
+                <div class="contact-info-grid">
+                    <div class="info-item">
+                        <i class="fas fa-envelope"></i>
+                        <span id="detail-email">-</span>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-phone"></i>
+                        <span id="detail-phone">-</span>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-building"></i>
+                        <span id="detail-company">-</span>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span id="detail-source">-</span>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-tag"></i>
+                        <span id="detail-status">-</span>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-calendar"></i>
+                        <span id="detail-created">-</span>
+                    </div>
+                </div>
+                <div class="contact-notes-section">
+                    <h3>Observacoes</h3>
+                    <p id="detail-notes"></p>
+                </div>
+                <div class="contact-timeline">
+                    <h3>Historico</h3>
+                    <div id="detail-timeline"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/storage.js"></script>
+    <script src="js/deals.js"></script>
+    <script src="js/contacts.js"></script>
+    <script src="js/tasks.js"></script>
+    <script src="js/campaigns.js"></script>
+    <script src="js/pipeline.js"></script>
+    <script src="js/reports.js"></script>
+    <script src="js/integrations.js"></script>
+    <script src="js/dashboard.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
